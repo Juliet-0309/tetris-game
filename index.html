@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎮 俄罗斯方块</h1>
+        </div>
+        
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">分数:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">等级:</span>
+                <span class="value" id="level">1</span>
+            </div>
+            <div class="info-item">
+                <span class="label">行数:</span>
+                <span class="value" id="lines">0</span>
+            </div>
+        </div>
+
+        <div class="game-board-container">
+            <canvas id="gameCanvas" width="300" height="600"></canvas>
+            <div class="game-over-overlay" id="gameOverOverlay">
+                <div class="game-over-content">
+                    <h2>游戏结束</h2>
+                    <p>最终分数: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="btn-restart">重新开始</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-piece-container">
+            <h3>下一个</h3>
+            <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-row">
+                <button class="btn-control" id="rotateBtn">↻ 旋转</button>
+            </div>
+            <div class="control-row">
+                <button class="btn-control" id="leftBtn">← 左</button>
+                <button class="btn-control" id="downBtn">↓ 下</button>
+                <button class="btn-control" id="rightBtn">→ 右</button>
+            </div>
+            <div class="control-row">
+                <button class="btn-control" id="dropBtn">⬇ 落地</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>操作说明</h3>
+            <p><strong>电脑:</strong> ←→ 移动 | ↑ 旋转 | ↓ 加速 | 空格 直接落地</p>
+            <p><strong>手机:</strong> 点击下方按钮控制</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

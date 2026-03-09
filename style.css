@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+.game-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+}
+
+.game-header h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 10px;
+}
+
+.info-item {
+    text-align: center;
+}
+
+.info-item .label {
+    display: block;
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.info-item .value {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.game-board-container {
+    position: relative;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+#gameCanvas {
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    display: block;
+    background: #000;
+}
+
+.game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.game-over-overlay.active {
+    display: flex;
+}
+
+.game-over-content {
+    text-align: center;
+    color: white;
+}
+
+.game-over-content h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.game-over-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.btn-restart {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-restart:hover {
+    background: #5568d3;
+    transform: scale(1.05);
+}
+
+.btn-restart:active {
+    transform: scale(0.95);
+}
+
+.next-piece-container {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.next-piece-container h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+#nextCanvas {
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    background: #000;
+    display: block;
+    margin: 0 auto;
+}
+
+.controls {
+    margin: 20px 0;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-control {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    max-width: 120px;
+    transition: all 0.2s;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.btn-control:hover {
+    background: #5568d3;
+}
+
+.btn-control:active {
+    background: #4451b8;
+    transform: scale(0.95);
+}
+
+.instructions {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.instructions h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.instructions p {
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 1.5em;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .btn-control {
+        padding: 12px 15px;
+        font-size: 0.9em;
+    }
+
+    .instructions {
+        font-size: 0.85em;
+    }
+}
+
+/* 横屏模式 */
+@media (max-height: 600px) and (orientation: landscape) {
+    .game-container {
+        max-width: 90vw;
+        padding: 10px;
+    }
+
+    .game-header h1 {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+    }
+
+    .controls {
+        margin: 10px 0;
+    }
+}
